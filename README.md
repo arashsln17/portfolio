@@ -5,7 +5,9 @@
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES_Modules-F7DF1E?style=flat-square&logo=javascript&logoColor=black)](https://developer.mozilla.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square)](LICENSE)
 
-A modern, highly modular, bilingual personal portfolio and interactive resume for **Arash Salehian** — Computer Engineering student at University of Kurdistan, Academic Honors (GPA 18.74/20), 4x Teaching Assistant (Data Structures, Logic Circuits, Fundamentals of Programming), and Backend Developer (Python, Django, C++, Java).
+🌐 **Live Demo:** [arashsalehian.vercel.app](https://arashsalehian.vercel.app/)
+
+A modern, highly modular, bilingual personal portfolio and interactive resume for **Arash Salehian** — Computer Engineering student at University of Kurdistan (GPA 18.74/20), 3x Teaching Assistant (Data Structures, Logic Circuits, Fundamentals of Programming), and Backend Developer (Node.js, Python, Django, C++, Java).
 
 ---
 
@@ -19,7 +21,7 @@ A modern, highly modular, bilingual personal portfolio and interactive resume fo
 - **Dark & Light Mode:**
   - Modern glassmorphism aesthetic with RGB CSS variable tokens for smooth opacity modifier transitions (`surface`, `card`, `nav`, `border`, `foreground`, `muted`).
   - Saved theme preference in `localStorage`.
-- **Live Interactive Novin Hesab ERP Demo:**
+- **Live Interactive Datno ERP Demo:**
   - Full browser-frame simulation with tabs, breadcrumbs, search, and navigation.
   - Interactive modules: Dashboard, Sales, Inventory (low stock filter, category filter), Customers (live table insertion), Accounts, Invoices, Settings, Documents, and Reports.
   - Interactive SVG financial chart with smooth Bézier curves and monthly toggles.
@@ -74,7 +76,7 @@ portfolio/
     │   │   └── Manrope/         # Manrope English webfonts (.otf)
     │   └── images/
     │       ├── arash-profile.jpg# Profile photo
-    │       └── hesabdari/       # Novin Hesab ERP reference screenshots
+    │       └── hesabdari/       # Datno ERP reference screenshots
     ├── partials/
     │   ├── head-extras.html     # Open Graph meta tags & favicon
     │   ├── background.html      # Glow orbs and cyber grid overlay
@@ -83,7 +85,7 @@ portfolio/
     │   ├── about.html           # About me section & bio metrics
     │   ├── experience.html      # Academic TA & education timeline
     │   ├── skills.html          # Technical competencies & animated progress bars
-    │   ├── projects.html        # Projects showcase & Novin Hesab features
+    │   ├── projects.html        # Projects showcase & Datno ERP features
     │   ├── contact.html         # Contact form & communication cards
     │   ├── footer.html          # Multi-column footer & back-to-top button
     │   └── demo/
@@ -135,7 +137,7 @@ portfolio/
         ├── skills.css           # Skill progress bars & tags
         ├── experience.css       # Timeline styling & indicators
         ├── projects.css         # Project cards & feature chips
-        ├── demo.css             # Accounting ERP mockup styling & tables
+        ├── demo.css             # Datno ERP mockup styling & tables
         ├── animations.css       # Keyframes & transition classes
         └── utilities.css        # Custom scrollbar & utility classes
 ```
