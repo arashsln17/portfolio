@@ -1,7 +1,14 @@
 import { getCurrentLang } from '../i18n/index.js';
 
 const RECIPIENT_EMAIL = 'arashsalehian17@gmail.com';
-const FORMSUBMIT_AJAX_URL = `https://formsubmit.co/ajax/${RECIPIENT_EMAIL}`;
+const LIVE_CONTACT_API_URL = 'https://arashsalehian.vercel.app/api/contact';
+
+function getContactEndpoint() {
+  if (typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app')) {
+    return '/api/contact';
+  }
+  return LIVE_CONTACT_API_URL;
+}
 
 let statusTimeoutId = null;
 
@@ -77,6 +84,7 @@ export function setupContactForm() {
     const email = document.getElementById('senderEmail')?.value.trim();
     const subjectRaw = document.getElementById('senderSubject')?.value.trim();
     const message = document.getElementById('senderMessage')?.value.trim();
+    const honey = form.querySelector('input[name="_honey"]')?.value || '';
 
     const isFa = getCurrentLang() === 'fa';
     const defaultSubject = isFa ? 'پیام جدید از وبسایت شخصی' : 'New message from portfolio';
@@ -102,7 +110,7 @@ export function setupContactForm() {
     const mailtoHref = buildMailtoHref(name, email, subject, message);
 
     try {
-      const response = await fetch(FORMSUBMIT_AJAX_URL, {
+      const response = await fetch(getContactEndpoint(), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -111,20 +119,15 @@ export function setupContactForm() {
         body: JSON.stringify({
           name,
           email,
-          _replyto: email,
           subject,
           message,
-          _subject: `پیام جدید پورتفولیو از ${name}: ${subject}`,
-          _template: 'table',
-          _captcha: 'false',
+          _honey: honey,
         }),
       });
 
       const result = await response.json().catch(() => null);
-      const isSuccess =
-        response.ok && result && (result.success === true || result.success === 'true');
 
-      if (isSuccess) {
+      if (response.ok && result?.ok) {
         showStatus(
           isFa
             ? '✅ پیام شما با موفقیت به ایمیل آرش صالحیان ارسال شد! به زودی مستقیماً به ایمیل شما پاسخ داده خواهد شد.'
@@ -135,32 +138,26 @@ export function setupContactForm() {
         return;
       }
 
-      const serverMsg = typeof result?.message === 'string' ? result.message : '';
-      const needsActivation = /activat/i.test(serverMsg);
-      const isLocalhost =
-        window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-
-      if (needsActivation) {
+      if (result?.code === 'NOT_CONFIGURED') {
         showStatus(
           isFa
-            ? `⚠️ فرم نیاز به فعال‌سازی اولیه دارد: لینک تایید (Activate Form) به ${RECIPIENT_EMAIL} ارسال شد (پوشه Spam را هم چک کنید).`
-            : `⚠️ First-time activation required: an "Activate Form" link was sent to ${RECIPIENT_EMAIL} (check Spam too).`,
+            ? '⚠️ سرویس ارسال ایمیل روی سرور Vercel هنوز تنظیم نشده است (متغیر RESEND_API_KEY یا GMAIL_APP_PASSWORD باید در پنل Vercel ثبت شود).'
+            : '⚠️ Email server credentials (RESEND_API_KEY or GMAIL_APP_PASSWORD) are not configured on Vercel yet.',
           'error',
           mailtoHref
         );
-      } else if (isLocalhost) {
+      } else if (result?.code === 'INVALID_EMAIL' || result?.code === 'VALIDATION_ERROR') {
         showStatus(
           isFa
-            ? '⚠️ سرویس FormSubmit روی localhost ارسال مستقیم را نمی‌پذیرد؛ لطفاً روی نسخه آنلاین (arashsalehian.vercel.app) تست و فعال‌سازی کنید.'
-            : '⚠️ FormSubmit does not allow direct AJAX submissions from localhost; please test and activate on the live site (arashsalehian.vercel.app).',
-          'error',
-          mailtoHref
+            ? '⚠️ لطفاً نام، آدرس ایمیل معتبر و متن پیام را به‌درستی وارد کنید.'
+            : '⚠️ Please enter a valid name, email address, and message.',
+          'error'
         );
       } else {
         showStatus(
           isFa
-            ? `⚠️ ارسال مستقیم انجام نشد${serverMsg ? `: ${serverMsg}` : '.'}`
-            : `⚠️ Direct submission failed${serverMsg ? `: ${serverMsg}` : '.'}`,
+            ? '⚠️ در حال حاضر ارسال خودکار انجام نشد. می‌توانید از گزینه زیر ایمیل را ارسال کنید یا آدرس ایمیل را کپی کنید.'
+            : '⚠️ Automatic delivery failed right now. You can send via your email app below or copy the email address.',
           'error',
           mailtoHref
         );
@@ -168,8 +165,8 @@ export function setupContactForm() {
     } catch {
       showStatus(
         isFa
-          ? '⚠️ ارتباط با سرویس ارسال ایمیل برقرار نشد (احتمالاً محدودیت شبکه یا AdBlocker). می‌توانید از گزینه زیر پیام را بفرستید یا ایمیل را کپی کنید.'
-          : '⚠️ Could not reach the email delivery service (possibly a network restriction or AdBlocker). You can use the link below or copy the email address.',
+          ? '⚠️ ارتباط با سرور ارسال ایمیل برقرار نشد. می‌توانید از گزینه زیر پیام را بفرستید یا ایمیل را کپی کنید.'
+          : '⚠️ Could not reach the email server. You can use the link below or copy the email address.',
         'error',
         mailtoHref
       );

@@ -122,11 +122,9 @@
                   پیام شما مستقیماً به ایمیل من ارسال شده و امکان پاسخ مستقیم (Reply) فراهم است.
                 </p>
 
-                <!-- Form with FormSubmit action + AJAX intercept -->
-                <form id="contactForm" action="https://formsubmit.co/arashsalehian17@gmail.com" method="POST" class="space-y-4">
-                  <input type="hidden" name="_subject" value="پیام جدید از وبسایت شخصی آرش صالحیان">
-                  <input type="hidden" name="_template" value="table">
-                  <input type="hidden" name="_captcha" value="false">
+                <!-- Direct API Email Form -->
+                <form id="contactForm" action="/api/contact" method="POST" class="space-y-4">
+                  <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
 
                   <!-- Sender Name & Email -->
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
