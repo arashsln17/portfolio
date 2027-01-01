@@ -76,6 +76,10 @@
   animation: cursorBlink 0.9s infinite;
 }
 
+html.light #heroTypingText::after {
+  background-color: #0369a1;
+}
+
 @keyframes cursorBlink {
   0%,
   100% {

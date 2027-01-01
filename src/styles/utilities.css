@@ -198,10 +198,4 @@
   .overflow-x-auto {
     -webkit-overflow-scrolling: touch;
   }
-
-  /* Accounting Demo Tile Refinements on Mobile */
-  .hesabdar-tile-card {
-    width: 3.5rem;
-    height: 3.5rem;
-  }
 }

@@ -14,7 +14,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           
           <div class="feature-card">
-            <div class="feature-icon bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+            <div class="feature-icon bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-600/20 dark:border-cyan-500/20">
               <i class="fa-solid fa-user-graduate"></i>
             </div>
             <h3 class="feature-title" data-i18n="about_card1_title">دانشجوی برتر مهندسی کامپیوتر</h3>
@@ -24,27 +24,27 @@
           </div>
 
           <div class="feature-card">
-            <div class="feature-icon bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+            <div class="feature-icon bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border border-indigo-600/20 dark:border-indigo-500/20">
               <i class="fa-solid fa-chalkboard-user"></i>
             </div>
             <h3 class="feature-title" data-i18n="about_card2_title">دستیار آموزشی دروس اصلی (TA)</h3>
             <p class="feature-desc" data-i18n="about_card2_desc">
-              سابقه ۴ دوره دستیاری آموزشی در ساختمان داده‌ها، مدارهای منطقی و مبانی کامپیوتر.
+              سابقه ۳ دوره دستیاری آموزشی در ساختمان داده‌ها، مدارهای منطقی و مبانی کامپیوتر.
             </p>
           </div>
 
           <div class="feature-card">
-            <div class="feature-icon bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <div class="feature-icon bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-600/20 dark:border-emerald-500/20">
               <i class="fa-solid fa-cubes-stacked"></i>
             </div>
             <h3 class="feature-title" data-i18n="about_card3_title">توسعه نرم‌افزار و بک‌اند</h3>
             <p class="feature-desc" data-i18n="about_card3_desc">
-              تمرکز بر توسعه سیستم‌های کاربردی و بک‌اند با پایتون، جنگو، جاوا و C++.
+              تمرکز بر توسعه سیستم‌های تحت وب و بک‌اند با Node.js، Next.js، TypeScript، Python، Django و C++.
             </p>
           </div>
 
           <div class="feature-card">
-            <div class="feature-icon bg-amber-500/10 text-amber-400 border border-amber-500/20">
+            <div class="feature-icon bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-600/20 dark:border-amber-500/20">
               <i class="fa-solid fa-users-gear"></i>
             </div>
             <h3 class="feature-title" data-i18n="about_card4_title">تفکر تحلیلی و کار تیمی</h3>
@@ -61,7 +61,7 @@
             <!-- Left: Identity Info (7 cols) -->
             <div class="lg:col-span-7 space-y-4">
               <div class="flex items-center gap-2.5 pb-3 border-b border-border-subtle">
-                <span class="w-8 h-8 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-sm">
+                <span class="w-8 h-8 rounded-lg bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 flex items-center justify-center text-sm">
                   <i class="fa-solid fa-id-card"></i>
                 </span>
                 <h4 class="text-base sm:text-lg font-bold text-foreground" data-i18n="info_heading">مشخصات هویتی و زبانی</h4>
@@ -71,7 +71,7 @@
                 <!-- Birth date -->
                 <div class="surface-tile p-3.5">
                   <span class="text-muted block text-xs mb-1 flex items-center gap-1.5">
-                    <i class="fa-regular fa-calendar text-cyan-400 text-xs"></i>
+                    <i class="fa-regular fa-calendar text-cyan-700 dark:text-cyan-400 text-xs"></i>
                     <span data-i18n="info_birth_label">تاریخ تولد:</span>
                   </span>
                   <span class="font-bold text-foreground font-en text-xs sm:text-sm" data-i18n="info_birth_val">۱۳۸۳/۰۹/۱۷ (۲۰۰۴)</span>
@@ -79,7 +79,7 @@
                 <!-- Location -->
                 <div class="surface-tile p-3.5">
                   <span class="text-muted block text-xs mb-1 flex items-center gap-1.5">
-                    <i class="fa-solid fa-location-dot text-indigo-400 text-xs"></i>
+                    <i class="fa-solid fa-location-dot text-indigo-700 dark:text-indigo-400 text-xs"></i>
                     <span data-i18n="info_loc_label">محل سکونت:</span>
                   </span>
                   <span class="font-bold text-foreground text-xs sm:text-sm" data-i18n="info_loc_val">کردستان - سنندج</span>
@@ -87,7 +87,7 @@
                 <!-- Status -->
                 <div class="surface-tile p-3.5">
                   <span class="text-muted block text-xs mb-1 flex items-center gap-1.5">
-                    <i class="fa-regular fa-user text-emerald-400 text-xs"></i>
+                    <i class="fa-regular fa-user text-emerald-700 dark:text-emerald-400 text-xs"></i>
                     <span data-i18n="info_status_label">وضعیت تأهل:</span>
                   </span>
                   <span class="font-bold text-foreground text-xs sm:text-sm" data-i18n="info_status_val">مجرد</span>
@@ -96,12 +96,12 @@
                 <button type="button" onclick="copyToClipboard('arashsalehian17@gmail.com', 'آدرس ایمیل کپی شد!', 'Email address copied!', this)" class="w-full text-start surface-tile p-3.5 cursor-pointer group" data-i18n-title="tooltip_email" data-i18n-aria="aria_email">
                   <span class="text-muted block text-xs mb-1 flex items-center justify-between">
                     <span class="flex items-center gap-1.5">
-                      <i class="fa-regular fa-envelope text-cyan-400 text-xs"></i>
+                      <i class="fa-regular fa-envelope text-cyan-700 dark:text-cyan-400 text-xs"></i>
                       <span data-i18n="info_email_label">ایمیل رسمی:</span>
                     </span>
-                    <i class="fa-regular fa-copy text-[11px] text-muted group-hover:text-cyan-400 transition-colors"></i>
+                    <i class="fa-regular fa-copy text-[11px] text-muted group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors"></i>
                   </span>
-                  <span class="font-bold text-cyan-400 font-en text-xs sm:text-sm truncate block">arashsalehian17</span>
+                  <span class="font-bold text-cyan-700 dark:text-cyan-400 font-en text-xs sm:text-sm truncate block">arashsalehian17</span>
                 </button>
               </div>
             </div>
@@ -114,7 +114,7 @@
             <!-- Right: Languages (4 cols) -->
             <div class="lg:col-span-4 space-y-4">
               <div class="flex items-center gap-2.5 pb-3 border-b border-border-subtle">
-                <span class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-sm">
+                <span class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 flex items-center justify-center text-sm">
                   <i class="fa-solid fa-language"></i>
                 </span>
                 <h4 class="text-base sm:text-lg font-bold text-foreground" data-i18n="info_lang_label">تسلط به زبان‌ها:</h4>

@@ -3,14 +3,14 @@ import { getCurrentLang } from '../i18n/index.js';
 export const typingRolesFa = [
   'توسعه‌دهنده بک‌اند',
   'دستیار آموزشی دروس هسته',
-  'سازنده سامانه «نوین حساب»',
+  'سازنده سامانه حسابداری «داتنو»',
   'دانشجوی مهندسی کامپیوتر',
 ];
 
 export const typingRolesEn = [
   'Backend Developer',
   'Teaching Assistant',
-  'Creator of Novin Hesab',
+  'Creator of Datno',
   'Computer Engineering Student',
 ];
 

@@ -24,22 +24,7 @@ import {
   rotateDynamicHeroBadge2,
   initDynamicHeroBadges,
 } from './js/hero/badges.js';
-import {
-  navigateHesabdarPage,
-  refreshHesabdarDemo,
-  showHesabdarToast,
-  openHesabdarModal,
-  closeHesabdarModal,
-  saveHesabdarCustomer,
-  saveHesabdarProduct,
-  toggleHesabdarLowStock,
-  filterHesabdarCategory,
-  filterHesabdarTable,
-  handleHesabdarGlobalSearch,
-  initGlobalSearchShortcut,
-  exportHesabdarExcel,
-  switchReportChartMonth,
-} from './js/demo/index.js';
+import { initDatnoWireframe, initGlobalSearchShortcut } from './js/demo/index.js';
 
 // Expose functions to window so inline HTML onclick / onkeyup handlers continue working seamlessly
 Object.assign(window, {
@@ -64,21 +49,6 @@ Object.assign(window, {
   rotateDynamicHeroBadge2,
   initDynamicHeroBadges,
 
-  // Hesabdar Demo
-  navigateHesabdarPage,
-  refreshHesabdarDemo,
-  showHesabdarToast,
-  openHesabdarModal,
-  closeHesabdarModal,
-  saveHesabdarCustomer,
-  saveHesabdarProduct,
-  toggleHesabdarLowStock,
-  filterHesabdarCategory,
-  filterHesabdarTable,
-  handleHesabdarGlobalSearch,
-  exportHesabdarExcel,
-  switchReportChartMonth,
-
   // Global references
   translations,
 });
@@ -94,6 +64,7 @@ function init() {
   initHeroTypingAnimation();
   initScrollReveal();
   initCustomCursor();
+  initDatnoWireframe();
   initGlobalSearchShortcut();
 }
 

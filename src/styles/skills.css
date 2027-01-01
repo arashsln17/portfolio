@@ -83,6 +83,10 @@ html.light .skill-group-card:hover {
     filter 0.2s ease;
 }
 
+html.light .skill-bar-fill {
+  background: linear-gradient(90deg, #0369a1, #0284c7);
+}
+
 /* Tech Badges */
 .tech-badge {
   display: inline-flex;
@@ -106,4 +110,10 @@ html.light .tech-badge {
   background: rgba(56, 189, 248, 0.15);
   color: #38bdf8;
   border-color: rgba(56, 189, 248, 0.4);
+}
+
+html.light .tech-badge:hover {
+  background: rgba(2, 132, 199, 0.1);
+  color: #0369a1;
+  border-color: rgba(2, 132, 199, 0.35);
 }

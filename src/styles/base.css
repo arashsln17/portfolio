@@ -51,8 +51,7 @@ section[id] {
 }
 
 /* Tabular numbers for clean alignment */
-.stat-num,
-.hesabdar-page-view table {
+.stat-num {
   font-variant-numeric: tabular-nums;
 }
 

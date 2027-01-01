@@ -21,11 +21,10 @@ A modern, highly modular, bilingual personal portfolio and interactive resume fo
 - **Dark & Light Mode:**
   - Modern glassmorphism aesthetic with RGB CSS variable tokens for smooth opacity modifier transitions (`surface`, `card`, `nav`, `border`, `foreground`, `muted`).
   - Saved theme preference in `localStorage`.
-- **Live Interactive Datno ERP Demo:**
-  - Full browser-frame simulation with tabs, breadcrumbs, search, and navigation.
-  - Interactive modules: Dashboard, Sales, Inventory (low stock filter, category filter), Customers (live table insertion), Accounts, Invoices, Settings, Documents, and Reports.
-  - Interactive SVG financial chart with smooth Bézier curves and monthly toggles.
-  - Functional client-side Excel / CSV export with UTF-8 BOM encoding for Persian characters.
+- **Live Interactive Datno Accounting Wireframe:**
+  - Interactive 9-module dashboard simulation embedded directly on the page (Desktop & Mobile views).
+  - Modules: Overview, Sales, Inventory (stock & waste adjustments, low-stock filter), Customers (debt settlement & credit tracking), Financial Accounts (bank/POS & Sayadi cheque status), Financial Reports, Invoices, Encrypted Documents, and System Settings.
+  - Live interactive charts (monthly revenue/profit bar+line chart and payment methods donut chart) and global quick search (`Ctrl+K`).
 - **Dynamic Asynchronous Hero Badges & Typing:**
   - Two independent rotating badge containers highlighting academic honors and backend projects.
   - Typing text animation with reserved container height to prevent layout shifts.
@@ -75,8 +74,7 @@ portfolio/
     │   │   ├── Estedad/         # Estedad Persian webfonts (.woff2)
     │   │   └── Manrope/         # Manrope English webfonts (.otf)
     │   └── images/
-    │       ├── arash-profile.jpg# Profile photo
-    │       └── hesabdari/       # Datno ERP reference screenshots
+    │       └── arash-profile.jpg# Profile photo
     ├── partials/
     │   ├── head-extras.html     # Open Graph meta tags & favicon
     │   ├── background.html      # Glow orbs and cyber grid overlay
@@ -85,21 +83,11 @@ portfolio/
     │   ├── about.html           # About me section & bio metrics
     │   ├── experience.html      # Academic TA & education timeline
     │   ├── skills.html          # Technical competencies & animated progress bars
-    │   ├── projects.html        # Projects showcase & Datno ERP features
+    │   ├── projects.html        # Projects showcase & Datno features
     │   ├── contact.html         # Contact form & communication cards
     │   ├── footer.html          # Multi-column footer & back-to-top button
     │   └── demo/
-    │       ├── demo-shell.html  # Simulated browser window & header
-    │       ├── view-dashboard.html
-    │       ├── view-sales.html
-    │       ├── view-inventory.html
-    │       ├── view-customers.html
-    │       ├── view-accounts.html
-    │       ├── view-reports.html
-    │       ├── view-invoices.html
-    │       ├── view-settings.html
-    │       ├── view-documents.html
-    │       └── modals.html
+    │       └── demo-shell.html  # Datno interactive wireframe showcase shell
     ├── js/
     │   ├── core/
     │   │   ├── theme.js         # Dark / Light theme toggle & persistence
@@ -112,14 +100,10 @@ portfolio/
     │   │   ├── typing.js        # Typed text role cycling
     │   │   └── badges.js        # Asynchronous rotating hero badges
     │   ├── demo/
-    │   │   ├── index.js         # Router & demo controller
-    │   │   ├── toast.js         # In-demo notification toasts
-    │   │   ├── modals.js        # Customer & product modals
-    │   │   ├── customers.js     # Live customer record insertion
-    │   │   ├── inventory.js     # Product creation & stock filters
-    │   │   ├── reports.js       # Monthly SVG chart switcher
-    │   │   ├── search.js        # Global search (Ctrl+K) & table filter
-    │   │   └── export.js        # Excel / CSV data export
+    │   │   ├── index.js         # Wireframe state & event controller
+    │   │   ├── views.js         # 9-module desktop & mobile renderers
+    │   │   ├── data.js          # Sample datasets & Persian formatters
+    │   │   └── icons.js         # SVG icons & dual-theme Datno logo
     │   ├── i18n/
     │   │   ├── fa.js            # Persian translation dictionary
     │   │   ├── en.js            # English translation dictionary
@@ -137,7 +121,7 @@ portfolio/
         ├── skills.css           # Skill progress bars & tags
         ├── experience.css       # Timeline styling & indicators
         ├── projects.css         # Project cards & feature chips
-        ├── demo.css             # Datno ERP mockup styling & tables
+        ├── demo.css             # Datno wireframe styling & Persian font lock
         ├── animations.css       # Keyframes & transition classes
         └── utilities.css        # Custom scrollbar & utility classes
 ```
